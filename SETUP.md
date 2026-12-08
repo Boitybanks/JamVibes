@@ -13,11 +13,10 @@ You need 3 things: a Spotify developer app, a Supabase project, and the app runn
 4. Go to **User Management** and add up to 5 people (name + the email of their Spotify account).
    Only these 5 can log in with Spotify while the app is in development mode. Everyone else can still use JamVibes with a name and listen to indie artists.
 
-## 2. Supabase project
-1. In https://supabase.com create a project called `jamvibes` (free plan is fine).
-2. **SQL Editor** → paste all of `supabase/schema.sql` → **Run**.
-3. **Authentication → Sign In / Providers** → turn on **Allow anonymous sign-ins**.
-4. **Project Settings → API**: copy the **Project URL** and the **anon public** key.
+## 2. Supabase project (already done)
+The `jamvibes` Supabase project exists and the database is set up (`supabase/schema.sql`).
+One switch left for you: open [Auth providers](https://supabase.com/dashboard/project/hgumgkmxkhkdogezvske/auth/providers)
+and turn on **Allow anonymous sign-ins**, then Save. (This lets people chat without making an account.)
 
 ## 3. Spotify logo files
 Spotify's rules say we must show their official logo next to Spotify songs.
@@ -27,7 +26,7 @@ Download it from https://developer.spotify.com/documentation/design (white versi
 
 ## 4. Run it
 ```bash
-cp .env.example .env.local   # then paste your keys into .env.local
+cp .env.example .env.local   # then paste your Spotify Client ID into .env.local
 npm install
 npm run dev -- --host 127.0.0.1
 ```
@@ -35,6 +34,6 @@ Open http://127.0.0.1:5173 (Spotify does not allow `localhost`, use `127.0.0.1`)
 
 ## 5. Put it online (Netlify or Vercel)
 - Build command `npm run build`, publish folder `dist`.
-- Add the same 4 `VITE_...` values as environment variables, with
+- Add the 4 `VITE_...` values from `.env.local` as environment variables, with
   `VITE_SPOTIFY_REDIRECT_URI=https://YOUR-SITE/callback`.
 - Add that same address to the Redirect URIs in the Spotify dashboard.

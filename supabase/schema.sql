@@ -120,4 +120,5 @@ language sql security definer set search_path = public stable as $$
   order by score desc nulls last
   limit 5;
 $$;
+revoke execute on function public.twin_matches() from public, anon;
 grant execute on function public.twin_matches() to authenticated;
